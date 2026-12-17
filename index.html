@@ -1,1 +1,852 @@
-<h1>lebron</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reddit - lebron</title>
+<style>
+  :root {
+    --bg: #dae0e6;
+    --card: #ffffff;
+    --border: #ccc;
+    --line: #edeff1;
+    --text: #1a1a1b;
+    --meta: #7c7c7c;
+    --blue: #0079d3;
+    --orange: #ff4500;
+    --hover: #f6f7f8;
+    --vote-bg: #f8f9fa;
+    --pill: #0079d3;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    max-width: 1016px;
+    height: 56px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .logo svg { width: 32px; height: 32px; }
+
+  .logo-word {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: #1a1a1b;
+  }
+
+  .search {
+    flex: 1;
+    max-width: 640px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .search input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid var(--line);
+    background: #f6f7f8;
+    border-radius: 9999px;
+    padding: 0 16px 0 42px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, background .15s;
+  }
+
+  .search input::placeholder { color: #878a8c; }
+
+  .search input:focus {
+    border-color: var(--blue);
+    background: #fff;
+  }
+
+  .search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    fill: #878a8c;
+    pointer-events: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    border-radius: 9999px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .btn-outline:hover { background: #e9f5fd; }
+
+  .btn-solid {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 9999px;
+    padding: 7px 16px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .btn-solid:hover { background: #1484d6; }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .icon-btn:hover { background: var(--hover); }
+
+  .icon-btn svg { width: 20px; height: 20px; fill: #878a8c; }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    max-width: 1016px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 312px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ---------- Create post bar ---------- */
+  .create-post {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 16px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb000, #ff4500);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    user-select: none;
+  }
+
+  .create-post input {
+    flex: 1;
+    height: 38px;
+    border: 1px solid var(--line);
+    background: #f6f7f8;
+    border-radius: 9999px;
+    padding: 0 16px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .create-post input:focus { border-color: var(--blue); background: #fff; }
+  .create-post input::placeholder { color: #878a8c; }
+
+  /* ---------- Sort tabs ---------- */
+  .sort-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 16px;
+  }
+
+  .sort-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    color: var(--meta);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .sort-tab:hover { background: var(--hover); color: #1a1a1b; }
+
+  .sort-tab.active { background: #e9f5fd; color: var(--blue); }
+
+  .sort-tab svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ---------- Post card ---------- */
+  .post {
+    display: flex;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color .1s;
+  }
+
+  .post:hover { border-color: #898989; }
+
+  .votes {
+    width: 44px;
+    flex-shrink: 0;
+    background: var(--vote-bg);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    gap: 4px;
+  }
+
+  .vote {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 2px;
+  }
+
+  .vote svg {
+    width: 18px;
+    height: 18px;
+    fill: #878a8c;
+    transition: fill .12s;
+  }
+
+  .vote.up:hover svg { fill: var(--orange); }
+  .vote.down:hover svg { fill: #7193ff; }
+
+  .score {
+    font-weight: 700;
+    font-size: 12px;
+    color: #1a1a1b;
+    line-height: 1;
+    padding: 2px 0;
+  }
+
+  .post.upvoted .score { color: var(--orange); }
+  .post.upvoted .vote.up svg { fill: var(--orange); }
+  .post.downvoted .score { color: #7193ff; }
+  .post.downvoted .vote.down svg { fill: #7193ff; }
+
+  .post-body {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 8px 6px 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--meta);
+    padding: 2px 0 4px;
+  }
+
+  .sub-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .sub-icon.nba { background: #c8102e; }
+  .sub-icon.lakers { background: #552583; }
+  .sub-icon.nfl { background: #013369; }
+
+  .sub-link { font-weight: 700; color: #1a1a1b; }
+  .sub-link:hover { text-decoration: underline; }
+
+  .post-meta .author { color: var(--meta); }
+  .post-meta .author:hover { color: var(--blue); text-decoration: underline; }
+
+  .dot { color: #878a8c; }
+
+  .post-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 2px 0 6px;
+    color: #222;
+    cursor: pointer;
+  }
+
+  .post-title:hover { color: #000; }
+
+  .flair {
+    display: inline-block;
+    align-self: flex-start;
+    background: #e9f5fd;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    margin-bottom: 6px;
+  }
+
+  .flair.orange { background: #fff2ec; color: var(--orange); }
+
+  .post-content {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .post-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    margin: 2px 0 10px;
+  }
+
+  .thumb {
+    width: 138px;
+    height: 96px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    background: linear-gradient(135deg, #552583 0%, #fdb927 100%);
+    margin: 0 0 8px 4px;
+    user-select: none;
+  }
+
+  .thumb.red { background: linear-gradient(135deg, #c8102e, #7a0b1c); }
+  .thumb.blue { background: linear-gradient(135deg, #0a2240, #1d428a); }
+
+  .post-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+    margin-top: auto;
+  }
+
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 2px;
+    color: var(--meta);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .action:hover { background: var(--hover); color: #1a1a1b; }
+
+  .action svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .side-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .side-head {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--meta);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .side-card p {
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #3a3a3a;
+  }
+
+  .comm-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .comm-item:last-child { border-bottom: 0; }
+  .comm-item:hover { background: var(--hover); }
+
+  .rank { width: 14px; font-weight: 700; color: var(--meta); font-size: 13px; }
+
+  .comm-name { flex: 1; font-weight: 700; font-size: 13px; }
+  .comm-name span { display: block; font-weight: 400; font-size: 11px; color: var(--meta); }
+
+  .growth { color: #46a758; font-size: 12px; font-weight: 700; }
+
+  .side-btn {
+    display: block;
+    margin: 12px 16px;
+    text-align: center;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px;
+    border-radius: 9999px;
+  }
+
+  .side-btn:hover { background: #1484d6; }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 14px 16px;
+    font-size: 11px;
+    color: var(--meta);
+  }
+
+  .footer-links a:hover { text-decoration: underline; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { gap: 10px; }
+    .logo-word { display: none; }
+    .header-actions .btn-outline { display: none; }
+    .thumb { width: 96px; height: 72px; font-size: 30px; }
+    .post-title { font-size: 16px; }
+    .sort-tabs { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="17.5" r="10" fill="#ff4500"/>
+        <circle cx="6.2" cy="15.5" r="3.6" fill="#ff4500"/>
+        <circle cx="25.8" cy="15.5" r="3.6" fill="#ff4500"/>
+        <path d="M16.4 8.2 L19.4 2.6" stroke="#ff4500" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20.2" cy="2.2" r="2.2" fill="#ff4500"/>
+        <circle cx="12" cy="16.6" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="16.6" r="2.3" fill="#fff"/>
+        <path d="M11.4 21.6 q4.6 4 9.2 0" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-word">reddit</span>
+    </a>
+
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M8.5 1a7.5 7.5 0 015.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 118.5 1zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/>
+      </svg>
+      <input type="text" placeholder="Search Reddit">
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Get app">
+        <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm5 17a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6z"/></svg>
+      </button>
+      <button class="btn-outline">Log In</button>
+      <button class="btn-solid">Sign Up</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Main feed -->
+  <main>
+    <div class="create-post">
+      <div class="avatar">L</div>
+      <input type="text" placeholder="Create Post">
+      <button class="icon-btn" aria-label="Add image">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Add link">
+        <svg viewBox="0 0 24 24"><path d="M3.9 12a4.1 4.1 0 014.1-4.1h3v2H8a2.1 2.1 0 100 4.2h3v2H8A4.1 4.1 0 013.9 12zM16 7.9h-3v2h3a2.1 2.1 0 110 4.2h-3v2h3a4.1 4.1 0 100-8.2zM8 11h8v2H8z"/></svg>
+      </button>
+    </div>
+
+    <div class="sort-tabs">
+      <button class="sort-tab active">
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.8 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        Best
+      </button>
+      <button class="sort-tab">
+        <svg viewBox="0 0 20 20"><path d="M10 1c1 3 5 4 5 9a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 .5 3 1.5 3.5C8 6 9 3.5 10 1z"/></svg>
+        Hot
+      </button>
+      <button class="sort-tab">
+        <svg viewBox="0 0 20 20"><path d="M10 2l2 5 5 1-4 3.5L14 17l-4-2.5L6 17l1-5.5L3 8l5-1z"/></svg>
+        New
+      </button>
+      <button class="sort-tab">
+        <svg viewBox="0 0 20 20"><path d="M3 13l5-6 3 3.5L17 3v5h-2V7l-4.5 6-3-3.5L4 15z"/></svg>
+        Top
+      </button>
+      <button class="sort-tab">
+        <svg viewBox="0 0 20 20"><path d="M10 2l6 4v8l-6 4-6-4V6z"/></svg>
+        Rising
+      </button>
+    </div>
+
+    <!-- Post 1 -->
+    <article class="post" data-score="12400">
+      <div class="votes">
+        <button class="vote up" aria-label="Upvote">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 12h-6v6H9v-6H3z"/></svg>
+        </button>
+        <span class="score">12.4k</span>
+        <button class="vote down" aria-label="Downvote">
+          <svg viewBox="0 0 24 24"><path d="M12 21l-9-12h6V3h6v6h6z"/></svg>
+        </button>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="sub-icon nba">n</span>
+          <a class="sub-link" href="#">r/nba</a>
+          <span class="dot">•</span>
+          <span>Posted by <a class="author" href="#">u/hoopdreams_23</a></span>
+          <span class="dot">•</span>
+          <span>5 hours ago</span>
+        </div>
+        <h2 class="post-title">LeBron James becomes the first player in NBA history to reach 40,000 career points</h2>
+        <span class="flair">News</span>
+        <div class="post-actions">
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4V5a2 2 0 012-2z"/></svg>
+            1.2k Comments
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z"/></svg>
+            Share
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+            Save
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 10a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="thumb">🏀</div>
+    </article>
+
+    <!-- Post 2 -->
+    <article class="post" data-score="8420">
+      <div class="votes">
+        <button class="vote up" aria-label="Upvote">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 12h-6v6H9v-6H3z"/></svg>
+        </button>
+        <span class="score">8.4k</span>
+        <button class="vote down" aria-label="Downvote">
+          <svg viewBox="0 0 24 24"><path d="M12 21l-9-12h6V3h6v6h6z"/></svg>
+        </button>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="sub-icon lakers">L</span>
+          <a class="sub-link" href="#">r/lakers</a>
+          <span class="dot">•</span>
+          <span>Posted by <a class="author" href="#">u/purplegold4life</a></span>
+          <span class="dot">•</span>
+          <span>9 hours ago</span>
+        </div>
+        <h2 class="post-title">LeBron with the no-look dime to close out the third quarter 🔥</h2>
+        <span class="flair orange">Highlight</span>
+        <div class="post-actions">
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4V5a2 2 0 012-2z"/></svg>
+            642 Comments
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z"/></svg>
+            Share
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+            Save
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 10a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="thumb">🎯</div>
+    </article>
+
+    <!-- Post 3 -->
+    <article class="post" data-score="2310">
+      <div class="votes">
+        <button class="vote up" aria-label="Upvote">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 12h-6v6H9v-6H3z"/></svg>
+        </button>
+        <span class="score">2.3k</span>
+        <button class="vote down" aria-label="Downvote">
+          <svg viewBox="0 0 24 24"><path d="M12 21l-9-12h6V3h6v6h6z"/></svg>
+        </button>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="sub-icon nba">n</span>
+          <a class="sub-link" href="#">r/nba</a>
+          <span class="dot">•</span>
+          <span>Posted by <a class="author" href="#">u/takes_hot_69</a></span>
+          <span class="dot">•</span>
+          <span>12 hours ago</span>
+        </div>
+        <h2 class="post-title">Unpopular opinion: LeBron is still a top 10 player in the league at 41</h2>
+        <div class="post-text">
+          People keep writing him off every single season, and every single season he proves them wrong.
+          The numbers are still there, the IQ is still there, and the clutch gene hasn't gone anywhere.
+          Change my mind.
+        </div>
+        <div class="post-actions">
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4V5a2 2 0 012-2z"/></svg>
+            987 Comments
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z"/></svg>
+            Share
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+            Save
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 10a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Post 4 -->
+    <article class="post" data-score="1560">
+      <div class="votes">
+        <button class="vote up" aria-label="Upvote">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 12h-6v6H9v-6H3z"/></svg>
+        </button>
+        <span class="score">1.5k</span>
+        <button class="vote down" aria-label="Downvote">
+          <svg viewBox="0 0 24 24"><path d="M12 21l-9-12h6V3h6v6h6z"/></svg>
+        </button>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="sub-icon nfl">n</span>
+          <a class="sub-link" href="#">r/nfl</a>
+          <span class="dot">•</span>
+          <span>Posted by <a class="author" href="#">u/gridiron_guru</a></span>
+          <span class="dot">•</span>
+          <span>1 day ago</span>
+        </div>
+        <h2 class="post-title">LeBron says he could have played in the NFL. Would he actually have made a roster?</h2>
+        <span class="flair">Discussion</span>
+        <div class="post-actions">
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4V5a2 2 0 012-2z"/></svg>
+            412 Comments
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z"/></svg>
+            Share
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+            Save
+          </button>
+          <button class="action">
+            <svg viewBox="0 0 24 24"><path d="M6 10a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4zm6 0a2 2 0 110 4 2 2 0 010-4z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="thumb red">🏈</div>
+    </article>
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="side-card">
+      <div class="side-head">Home</div>
+      <p>
+        Your personal Reddit frontpage. Reddit is the place where people come
+        to have conversations, share information and create web culture.
+      </p>
+      <a class="side-btn" href="#">Create Post</a>
+    </div>
+
+    <div class="side-card">
+      <div class="side-head">Today's Top Growing Communities</div>
+      <a class="comm-item" href="#">
+        <span class="rank">1</span>
+        <span class="sub-icon nba">n</span>
+        <span class="comm-name">r/nba <span>4.2M members</span></span>
+        <span class="growth">+2.1%</span>
+      </a>
+      <a class="comm-item" href="#">
+        <span class="rank">2</span>
+        <span class="sub-icon lakers">L</span>
+        <span class="comm-name">r/lakers <span>1.1M members</span></span>
+        <span class="growth">+1.8%</span>
+      </a>
+      <a class="comm-item" href="#">
+        <span class="rank">3</span>
+        <span class="sub-icon nfl">n</span>
+        <span class="comm-name">r/nfl <span>9.8M members</span></span>
+        <span class="growth">+1.3%</span>
+      </a>
+      <a class="comm-item" href="#">
+        <span class="rank">4</span>
+        <span class="sub-icon" style="background:#ff4500">r</span>
+        <span class="comm-name">r/AskReddit <span>52M members</span></span>
+        <span class="growth">+0.9%</span>
+      </a>
+      <a class="comm-item" href="#">
+        <span class="rank">5</span>
+        <span class="sub-icon" style="background:#46a758">w</span>
+        <span class="comm-name">r/worldnews <span>41M members</span></span>
+        <span class="growth">+0.7%</span>
+      </a>
+    </div>
+
+    <div class="side-card">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Advertise</a>
+        <a href="#">Blog</a>
+        <a href="#">Terms</a>
+        <a href="#">Content Policy</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Mod Policy</a>
+      </div>
+      <p style="padding-top:0;color:#878a8c;font-size:11px;">Reddit, Inc. © 2026. All rights reserved.</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+  // Voting behaviour
+  document.querySelectorAll('.post').forEach(function (post) {
+    var scoreEl = post.querySelector('.score');
+    var base = parseInt(post.dataset.score, 10);
+    var state = 0; // 0 = none, 1 = up, -1 = down
+
+    function render() {
+      var value = base + (state === 1 ? 1 : state === -1 ? -1 : 0);
+      scoreEl.textContent = value >= 1000
+        ? (value / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+        : value;
+      post.classList.toggle('upvoted', state === 1);
+      post.classList.toggle('downvoted', state === -1);
+    }
+
+    post.querySelector('.vote.up').addEventListener('click', function () {
+      state = state === 1 ? 0 : 1;
+      render();
+    });
+
+    post.querySelector('.vote.down').addEventListener('click', function () {
+      state = state === -1 ? 0 : -1;
+      render();
+    });
+  });
+</script>
+</body>
+</html>
