@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X / Twitter - home</title>
+<style>
+  :root {
+    --bg: #f5f8fa;
+    --card: #ffffff;
+    --line: #e7e9ea;
+    --text: #0f1419;
+    --muted: #71767b;
+    --blue: #1d9bf0;
+    --blue-hover: #1a8cd8;
+    --link: #0f79b6;
+    --hover: #f2f4f5;
+    --border: #e7e9ea;
+    --tweet-bg: #f5f8fa;
+    --danger: #f4212e;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    max-width: 100%;
+    height: 53px;
+    padding: 0 12px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  .logo:hover { background: var(--hover); }
+
+  .logo svg { width: 32px; height: 32px; fill: var(--blue); }
+
+  .nav-link {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .nav-link:hover { background: var(--hover); color: var(--text); }
+
+  .nav-link.active { color: var(--blue); }
+
+  .nav-link svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .tweet-btn {
+    height: 40px;
+    border-radius: 9999px;
+    padding: 0 20px;
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .tweet-btn.primary {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .tweet-btn.primary:hover { background: var(--blue-hover); }
+
+  .tweet-btn.outline {
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .tweet-btn.outline:hover { background: var(--hover); }
+
+  .avatar-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb000, #ff4500);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- Layout ---------- */
+  .shell {
+    max-width: 756px;
+    margin: 0 auto;
+    padding: 12px 16px 80px;
+    display: grid;
+    grid-template-columns: 290px 1fr 300px;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  aside { display: flex; flex-direction: column; gap: 12px; }
+
+  /* ---------- Compose ---------- */
+  .compose {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .compose-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .compose-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb000, #ff4500);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .compose input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    font-size: 20px;
+    color: var(--text);
+    background: transparent;
+    resize: none;
+    line-height: 1.25;
+  }
+
+  .compose input::placeholder { color: var(--muted); }
+
+  .compose-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .compose-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .compose-actions button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--blue);
+  }
+
+  .compose-actions button:hover { background: var(--hover); }
+
+  .compose-actions svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .tweet-submit {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 9999px;
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .tweet-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .tweet-submit:hover:not(:disabled) { background: var(--blue-hover); }
+
+  /* ---------- Tweet card ---------- */
+  .tweet {
+    background: var(--card);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: background .1s;
+  }
+
+  .tweet:hover { background: var(--tweet-bg); }
+
+  .tweet-body {
+    display: flex;
+    padding: 12px 16px 10px;
+    gap: 12px;
+  }
+
+  .tweet-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb000, #ff4500);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .tweet-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tweet-header {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .handle {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 15px;
+  }
+
+  .dot { color: var(--muted); margin: 0 2px; }
+
+  .time { color: var(--muted); font-weight: 400; font-size: 15px; }
+
+  .tweet-text {
+    font-size: 15px;
+    color: var(--text);
+    white-space: pre-wrap;
+    margin: 0;
+  }
+
+  .tweet-media {
+    margin-top: 6px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .tweet-media img { width: 100%; display: block; }
+
+  .tweet-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 12px;
+  }
+
+  .tweet-action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 9999px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .tweet-action:hover { background: var(--hover); }
+
+  .tweet-action svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .tweet-action.reply svg { fill: var(--muted); }
+  .tweet-action.reply:hover svg { fill: #0076ff; }
+  .tweet-action.retweet svg { fill: var(--muted); }
+  .tweet-action.retweet:hover svg { fill: #00ba7c; }
+  .tweet-action.like svg { fill: var(--muted); }
+  .tweet-action.like.liked svg { fill: #f4212e; }
+  .tweet-action.like.liked { color: #f4212e; }
+  .tweet-action.share svg { fill: var(--muted); }
+
+  /* ---------- Sidebar cards ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card-head {
+    padding: 16px;
+    font-weight: 700;
+    font-size: 20px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .profile-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb000, #ff4500);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .profile-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .profile-name {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .profile-handle {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .profile-bio {
+    font-size: 15px;
+    color: var(--text);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  .profile-stats {
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .profile-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+
+  .profile-btn:hover { background: var(--hover); }
+
+  .trend {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+  }
+
+  .trend:first-child { border-top: 0; }
+
+  .trend-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .trend-rank {
+    width: 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .trend-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .trend-count {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .footer-links {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer-links a:hover { text-decoration: underline; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .shell {
+      grid-template-columns: 1fr;
+      padding: 12px 16px;
+    }
+    aside { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <nav class="nav-left">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zM5.384 13.547l-1.886-2.16h3.27l-1.294 1.495zm8.127.002-1.885-2.16h3.269l-1.295 1.496z"/>
+        </svg>
+      </a>
+      <a class="nav-link active" href="#">Home</a>
+      <a class="nav-link" href="#">Explore</a>
+      <a class="nav-link" href="#">Notifications</a>
+      <a class="nav-link" href="#">Messages</a>
+    </nav>
+
+    <nav class="nav-right">
+      <button class="tweet-btn outline">Create</button>
+      <button class="tweet-btn primary">Post</button>
+      <div class="avatar-btn"></div>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- Main feed -->
+  <main class="main">
+    <div class="compose">
+      <div class="compose-head">
+        <div class="compose-avatar">L</div>
+        <input type="text" placeholder="What is happening?">
+      </div>
+      <div class="compose-foot">
+        <div class="compose-actions">
+          <button aria-label="Add media"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10z"/></svg></button>
+          <button aria-label="Add GIF"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10z"/></svg></button>
+          <button aria-label="Add poll"><svg viewBox="0 0 24 24"><path d="M11 7h2v12h-2zM5 5h14v2H5zM5 17h14v2H5z"/></svg></button>
+          <button aria-label="Add emoji"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></button>
+          <button aria-label="Schedule"><svg viewBox="0 0 24 24"><path d="M20 3h-1V1c0-1.1-.9-2-2-2s-2 .9-2 2v2H8V1c0-1.1-.9-2-2-2S4 .9 4 2v2H2c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM4 20H2v-6h2v6zm16-2h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></button>
+        </div>
+        <button class="tweet-submit" disabled>Post</button>
+      </div>
+    </div>
+
+    <!-- Tweet 1 -->
+    <article class="tweet">
+      <div class="tweet-body">
+        <div class="tweet-avatar">L</div>
+        <div class="tweet-content">
+          <div class="tweet-header">
+            <span>LeBron James</span>
+            <span class="handle">@KingJames</span>
+            <span class="dot">·</span>
+            <span class="time">2h</span>
+          </div>
+          <p class="tweet-text">Just finished a hell of a workout. Let's get it. 👑💪</p>
+        </div>
+      </div>
+      <div class="tweet-footer">
+        <button class="tweet-action reply" aria-label="Reply">
+          <svg viewBox="0 0 24 24"><path d="M21.977 4.005c-.522-.482-1.2-.763-1.886-.763-.635 0-1.248.23-1.709.691L17.023 4.67C13.527 4.095 10 5.547 10 9c0 3.542 3.177 6.117 6.289 6.49l-.385-1.952C15.683 13.125 13 10.75 13 8c0-2.206 1.794-4 4-4 .952 0 1.826.333 2.53.875l1.342 1.342c.866-.447 1.838-.71 2.868-.71 1.37 0 2.61.48 3.552 1.275C24.376 9.886 24 8.964 24 8c0-1.991-1.009-3.751-2.478-4.762-.548-.548-1.23-.85-1.955-.969zm-5.067 10.56c-.453-.499-1.06-.78-1.709-.78-.666 0-1.364.299-1.886.782L11.666 12c1.195-.556 2-1.76 2-3.005 0-2.206-1.794-4-4-4-.952 0-1.826.333-2.53.875L9.806 6.118C8.94 6.565 8 7.537 8 8.617c0 2.748 2.689 4.875 5.125 5.275l-.385 1.952C6.823 15.117 10 12.542 10 9c0-2.453-3.527 1.095-7.023 3.65l-1.341-1.341c.461-.461 1.075-.691 1.709-.691.686 0 1.364.281 1.886.763.725.119 1.955.421 1.955.969C8 8.964 8.624 9.886 9.066 10.545l-1.342 1.342c-.704-.542-1.578-.875-2.53-.875-2.206 0-4 1.794-4 4s1.794 4 4 4c1.225 0 2.3-.245 3.305-.668l1.342 1.342c.461-.461 1.075-.691 1.709-.691.666 0 1.364.299 1.886.782l1.342-1.342c-.544-.545-.875-1.246-.875-2.007 0-1.245.805-2.449 2-2.999z"/></svg>
+          <span>0</span>
+        </button>
+        <button class="tweet-action retweet" aria-label="Repost">
+          <svg viewBox="0 0 24 24"><path d="M5.564 19.564c.75-.75 1.969-.75 2.719 0l2.312 2.312v-6.625h4.188c.688 0 1.25-.562 1.25-1.25 0-.688-.562-1.25-1.25-1.25H7.188v-4.188c0-.688-.562-1.25-1.25-1.25s-1.25.562-1.25 1.25v6.625L2.844 19.564c-.75.75-.75 1.969 0 2.719s1.969.75 2.72 0zm12.872 0c.75-.75 1.969-.75 2.719 0s.75 1.969 0 2.719l-2.312 2.312v6.625H9.688c-.688 0-1.25.562-1.25 1.25 0 .688.562 1.25 1.25 1.25h4.188v4.188c0 .688.562 1.25 1.25 1.25s1.25-.562 1.25-1.25v-6.625l2.312-2.312c.75-.75.75-1.969 0-2.719z"/></svg>
+          <span>0</span>
+        </button>
+        <button class="tweet-action like" aria-label="Like">
+          <svg viewBox="0 0 24 24"><path d="M12 21.638h-.014c-.353 0-.687-.144-.943-.398l-6.14-5.951a3.987 3.987 0 01-5.482-5.407 3.986 3.986 0 015.406-5.407l3.021 2.928 3.022-2.928a3.985 3.985 0 015.405 5.407 3.986 3.986 0 01-5.482 5.407l-6.14 5.951a1 1 0 01-.942.397"/></svg>
+          <span>0</span>
+        </button>
+        <button class="tweet-action share" aria-label="Share">
+          <svg viewBox="0 0 24 24"><path d="M6.256 18.264c1.118 1.435 2.737 2.357 4.522 2.357s3.404-.922 4.522-2.357c1.12-1.434 1.842-3.355 1.842-5.391s-.722-3.957-1.842-5.391c-1.118-1.436-2.737-2.358-4.522-2.358s-3.404.922-4.522 2.358c-1.12 1.435-1.842 3.356-1.842 5.391s.722 3.957 1.842 5.391zm2.266-10.75c1.031-.97 2.438-1.532 3.968-1.532s2.937.562 3.968 1.532c1.032.97 1.657 2.282 1.657 3.688s-.624 2.718-1.656 3.688c-1.031.97-2.438 1.531-3.968 1.531s-2.938-.562-3.968-1.531c-1.032-.97-1.656-2.281-1.656-3.688s.625-2.718 1.656-3.688zM22 12c0-1.11-.255-2.207-.76-3.227-.51-1.02-1.168-1.926-1.962-2.719l-.016-.016c-1.126-1.124-2.862-1.692-4.415-1.396-.604.117-1.202.382-1.794.78-.592.4-.988 1.055-1.195 1.795l-.012.045c-.218.758-.305 1.527-.188 2.282l.037.24c.265 1.77 1.544 3.268 3.177 3.552l.034.005c1.383.233 2.424 1.37 2.621 2.837l.005.038c.053.344.105.688.105 1.032s-.052.688-.105 1.032l-.005.038c-.196 1.468-1.237 2.604-2.621 2.837l-.034.005c-1.633.283-2.912-1.783-3.177-3.552l-.037-.24c-.117-.754-.03-1.523.188-2.282l.012-.045c.207-.74.603-1.395 1.195-1.795.592-.398 1.19-.663 1.794-.78 1.553-.296 3.289.272 4.415 1.396l.016.016c.794.793 1.452 1.699 1.962 2.719C21.745 9.793 22 10.89 22 12z"/></svg>
+          <span>0</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Tweet 2 -->
+    <article class="tweet">
+      <div class="tweet-body">
+        <div class="tweet-avatar">L</div>
+        <div class="tweet-content">
+          <div class="tweet-header">
+            <span>Lakers Nation</span>
+            <span class="handle">@LakersNation</span>
+            <span class="dot">·</span>
+            <span class="time">5h</span>
+          </div>
+          <p class="tweet-text">LeBron with the no-look dime to close out the third quarter. 🔥📺</p>
+        </div>
+      </div>
+      <div class="tweet-footer">
+        <button class="tweet-action reply" aria-label="Reply">
+          <svg viewBox="0 0 24 24"><path d="M21.977 4.005c-.522-.482-1.2-.763-1.886-.763-.635 0-1.248.23-1.709.691L17.023 4.67C13.527 4.095 10 5.547 10 9c0 3.542 3.177 6.117 6.289 6.49l-.385-1.952C15.683 13.125 13 10.75 13 8c0-2.206 1.794-4 4-4 .952 0 1.826.333 2.53.875l1.342 1.342c.866-.447 1.838-.71 2.868-.71 1.37 0 2.61.48 3.552 1.275C24.376 9.886 24 8.964 24 8c0-1.991-1.009-3.751-2.478-4.762-.548-.548-1.23-.85-1.955-.969zm-5.067 10.56c-.453-.499-1.06-.78-1.709-.78-.666 0-1.364.299-1.886.782L11.666 12c1.195-.556 2-1.76 2-3.005 0-2.206-1.794-4-4-4-.952 0-1.826.333-2.53.875L9.806 6.118C8.94 6.565 8 7.537 8 8.617c0 2.748 2.689 4.875 5.125 5.275l-.385 1.952C6.823 15.117 10 12.542 10 9c0-2.453-3.527 1.095-7.023 3.65l-1.341-1.341c.461-.461 1.075-.691 1.709-.691.686 0 1.364.281 1.886.763.725.119 1.955.421 1.955.969C8 8.964 8.624 9.886 9.066 10.545l-1.342 1.342c-.704-.542-1.578-.875-2.53-.875-2.206 0-4 1.794-4 4s1.794 4 4 4c1.225 0 2.3-.245 3.305-.668l1.342 1.342c.461-.461 1.075-.691 1.709-.691.666 0 1.364.299 1.886.782l1.342-1.342c-.544-.545-.875-1.246-.875-2.007 0-1.245.805-2.449 2-2.999z"/></svg>
+          <span>1.2k</span>
+        </button>
+        <button class="tweet-action retweet" aria-label="Repost">
+          <svg viewBox="0 0 24 24"><path d="M5.564 19.564c.75-.75 1.969-.75 2.719 0l2.312 2.312v-6.625h4.188c.688 0 1.25-.562 1.25-1.25 0-.688-.562-1.25-1.25-1.25H7.188v-4.188c0-.688-.562-1.25-1.25-1.25s-1.25.562-1.25 1.25v6.625L2.844 19.564c-.75.75-.75 1.969 0 2.719s1.969.75 2.72 0zm12.872 0c.75-.75 1.969-.75 2.719 0s.75 1.969 0 2.719l-2.312 2.312v6.625H9.688c-.688 0-1.25.562-1.25 1.25 0 .688.562 1.25 1.25 1.25h4.188v4.188c0 .688.562 1.25 1.25 1.25s1.25-.562 1.25-1.25v-6.625l2.312-2.312c.75-.75.75-1.969 0-2.719z"/></svg>
+          <span>342</span>
+        </button>
+        <button class="tweet-action like liked" aria-label="Like">
+          <svg viewBox="0 0 24 24"><path d="M12 21.638h-.014c-.353 0-.687-.144-.943-.398l-6.14-5.951a3.987 3.987 0 01-5.482-5.407 3.986 3.986 0 015.406-5.407l3.021 2.928 3.022-2.928a3.985 3.985 0 015.405 5.407 3.986 3.986 0 01-5.482 5.407l-6.14 5.951a1 1 0 01-.942.397"/></svg>
+          <span>891</span>
+        </button>
+        <button class="tweet-action share" aria-label="Share">
+          <svg viewBox="0 0 24 24"><path d="M6.256 18.264c1.118 1.435 2.737 2.357 4.522 2.357s3.404-.922 4.522-2.357c1.12-1.434 1.842-3.355 1.842-5.391s-.722-3.957-1.842-5.391c-1.118-1.436-2.737-2.358-4.522-2.358s-3.404.922-4.522 2.358c-1.12 1.435-1.842 3.356-1.842 5.391s.722 3.957 1.842 5.391zm2.266-10.75c1.031-.97 2.438-1.532 3.968-1.532s2.937.562 3.968 1.532c1.032.97 1.657 2.282 1.657 3.688s-.624 2.718-1.656 3.688c-1.031.97-2.438 1.531-3.968 1.531s-2.938-.562-3.968-1.531c-1.032-.97-1.656-2.281-1.656-3.688s.625-2.718 1.656-3.688zM22 12c0-1.11-.255-2.207-.76-3.227-.51-1.02-1.168-1.926-1.962-2.719l-.016-.016c-1.126-1.124-2.862-1.692-4.415-1.396-.604.117-1.202.382-1.794.78-.592.4-.988 1.055-1.195 1.795l-.012.045c-.218.758-.305 1.527-.188 2.282l.037.24c.265 1.77 1.544 3.268 3.177 3.552l.034.005c1.383.233 2.424 1.37 2.621 2.837l.005.038c.053.344.105.688.105 1.032s-.052.688-.105 1.032l-.005.038c-.196 1.468-1.237 2.604-2.621 2.837l-.034.005c-1.633.283-2.912-1.783-3.177-3.552l-.037-.24c-.117-.754-.03-1.523.188-2.282l.012-.045c.207-.74.603-1.395 1.195-1.795.592-.398 1.19-.663 1.794-.78 1.553-.296 3.289.272 4.415 1.396l.016.016c.794.793 1.452 1.699 1.962 2.719C21.745 9.793 22 10.89 22 12z"/></svg>
+          <span>56</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Tweet 3 -->
+    <article class="tweet">
+      <div class="tweet-body">
+        <div class="tweet-avatar">L</div>
+        <div class="tweet-content">
+          <div class="tweet-header">
+            <span>NBA</span>
+            <span class="handle">@NBA</span>
+            <span class="dot">·</span>
+            <span class="time">8h</span>
+          </div>
+          <p class="tweet-text">LeBron James becomes the first player in NBA history to reach 40,000 career points. History made. 👏</p>
+          <div class="tweet-media">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225'%3E%3Crect width='100%25' height='100%25' fill='%23552583'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='fff' font-size='24'%3E🏀%3C/text%3E%3C/svg%3E" alt="LeBron milestone">
+          </div>
+        </div>
+      </div>
+      <div class="tweet-footer">
+        <button class="tweet-action reply" aria-label="Reply">
+          <svg viewBox="0 0 24 24"><path d="M21.977 4.005c-.522-.482-1.2-.763-1.886-.763-.635 0-1.248.23-1.709.691L17.023 4.67C13.527 4.095 10 5.547 10 9c0 3.542 3.177 6.117 6.289 6.49l-.385-1.952C15.683 13.125 13 10.75 13 8c0-2.206 1.794-4 4-4 .952 0 1.826.333 2.53.875l1.342 1.342c.866-.447 1.838-.71 2.868-.71 1.37 0 2.61.48 3.552 1.275C24.376 9.886 24 8.964 24 8c0-1.991-1.009-3.751-2.478-4.762-.548-.548-1.23-.85-1.955-.969zm-5.067 10.56c-.453-.499-1.06-.78-1.709-.78-.666 0-1.364.299-1.886.782L11.666 12c1.195-.556 2-1.76 2-3.005 0-2.206-1.794-4-4-4-.952 0-1.826.333-2.53.875L9.806 6.118C8.94 6.565 8 7.537 8 8.617c0 2.748 2.689 4.875 5.125 5.275l-.385 1.952C6.823 15.117 10 12.542 10 9c0-2.453-3.527 1.095-7.023 3.65l-1.341-1.341c.461-.461 1.075-.691 1.709-.691.686 0 1.364.281 1.886.763.725.119 1.955.421 1.955.969C8 8.964 8.624 9.886 9.066 10.545l-1.342 1.342c-.704-.542-1.578-.875-2.53-.875-2.206 0-4 1.794-4 4s1.794 4 4 4c1.225 0 2.3-.245 3.305-.668l1.342 1.342c.461-.461 1.075-.691 1.709-.691.666 0 1.364.299 1.886.782l1.342-1.342c-.544-.545-.875-1.246-.875-2.007 0-1.245.805-2.449 2-2.999z"/></svg>
+          <span>5.4k</span>
+        </button>
+        <button class="tweet-action retweet" aria-label="Repost">
+          <svg viewBox="0 0 24 24"><path d="M5.564 19.564c.75-.75 1.969-.75 2.719 0l2.312 2.312v-6.625h4.188c.688 0 1.25-.562 1.25-1.25 0-.688-.562-1.25-1.25-1.25H7.188v-4.188c0-.688-.562-1.25-1.25-1.25s-1.25.562-1.25 1.25v6.625L2.844 19.564c-.75.75-.75 1.969 0 2.719s1.969.75 2.72 0zm12.872 0c.75-.75 1.969-.75 2.719 0s.75 1.969 0 2.719l-2.312 2.312v6.625H9.688c-.688 0-1.25.562-1.25 1.25 0 .688.562 1.25 1.25 1.25h4.188v4.188c0 .688.562 1.25 1.25 1.25s1.25-.562 1.25-1.25v-6.625l2.312-2.312c.75-.75.75-1.969 0-2.719z"/></svg>
+          <span>2.1k</span>
+        </button>
+        <button class="tweet-action like" aria-label="Like">
+          <svg viewBox="0 0 24 24"><path d="M12 21.638h-.014c-.353 0-.687-.144-.943-.398l-6.14-5.951a3.987 3.987 0 01-5.482-5.407 3.986 3.986 0 015.406-5.407l3.021 2.928 3.022-2.928a3.985 3.985 0 015.405 5.407 3.986 3.986 0 01-5.482 5.407l-6.14 5.951a1 1 0 01-.942.397"/></svg>
+          <span>12.4k</span>
+        </button>
+        <button class="tweet-action share" aria-label="Share">
+          <svg viewBox="0 0 24 24"><path d="M6.256 18.264c1.118 1.435 2.737 2.357 4.522 2.357s3.404-.922 4.522-2.357c1.12-1.434 1.842-3.355 1.842-5.391s-.722-3.957-1.842-5.391c-1.118-1.436-2.737-2.358-4.522-2.358s-3.404.922-4.522 2.358c-1.12 1.435-1.842 3.356-1.842 5.391s.722 3.957 1.842 5.391zm2.266-10.75c1.031-.97 2.438-1.532 3.968-1.532s2.937.562 3.968 1.532c1.032.97 1.657 2.282 1.657 3.688s-.624 2.718-1.656 3.688c-1.031.97-2.438 1.531-3.968 1.531s-2.938-.562-3.968-1.531c-1.032-.97-1.656-2.281-1.656-3.688s.625-2.718 1.656-3.688zM22 12c0-1.11-.255-2.207-.76-3.227-.51-1.02-1.168-1.926-1.962-2.719l-.016-.016c-1.126-1.124-2.862-1.692-4.415-1.396-.604.117-1.202.382-1.794.78-.592.4-.988 1.055-1.195 1.795l-.012.045c-.218.758-.305 1.527-.188 2.282l.037.24c.265 1.77 1.544 3.268 3.177 3.552l.034.005c1.383.233 2.424 1.37 2.621 2.837l.005.038c.053.344.105.688.105 1.032s-.052.688-.105 1.032l-.005.038c-.196 1.468-1.237 2.604-2.621 2.837l-.034.005c-1.633.283-2.912-1.783-3.177-3.552l-.037-.24c-.117-.754-.03-1.523.188-2.282l.012-.045c.207-.74.603-1.395 1.195-1.795.592-.398 1.19-.663 1.794-.78 1.553-.296 3.289.272 4.415 1.396l.016.016c.794.793 1.452 1.699 1.962 2.719C21.745 9.793 22 10.89 22 12z"/></svg>
+          <span>412</span>
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Right sidebar -->
+  <aside>
+    <div class="card">
+      <div class="card-head">Your profile</div>
+      <div class="profile-box">
+        <div class="profile-avatar">L</div>
+        <div class="profile-info">
+          <div class="profile-name">LeBron James</div>
+          <div class="profile-handle">@KingJames</div>
+          <div class="profile-bio">Strive for greatness. 👑</div>
+          <div class="profile-stats">1.2M posts · 45.2M followers</div>
+        </div>
+        <button class="profile-btn" aria-label="Edit profile">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">What's happening</div>
+      <div class="trend">
+        <div class="trend-head">
+          <span class="trend-rank">1</span>
+          <span>Trending in Sports</span>
+        </div>
+        <div class="trend-desc">#LeBron40K</div>
+        <div class="trend-count">243K posts</div>
+      </div>
+      <div class="trend">
+        <div class="trend-head">
+          <span class="trend-rank">2</span>
+          <span>Trending in US</span>
+        </div>
+        <div class="trend-desc">NBA Playoffs</div>
+        <div class="trend-count">156K posts</div>
+      </div>
+      <div class="trend">
+        <div class="trend-head">
+          <span class="trend-rank">3</span>
+          <span>Trending in Sports</span>
+        </div>
+        <div class="trend-desc">Lakers vs Warriors</div>
+        <div class="trend-count">89K posts</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">Who to follow</div>
+      <div style="padding: 12px 16px; font-size: 15px; color: var(--muted);">
+        Follow accounts based on your interests.
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>Ads · About · Developer · Careers</div>
+      <div>Privacy · Terms · Cookie Policy</div>
+      <div>· Brand · Imprint · Ads info</div>
+      <div style="margin-top:8px;color:#71767b;font-size:13px;">X Corp. © 2026</div>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+  document.querySelectorAll('.tweet-action.like').forEach(function (btn) {
+    var svg = btn.querySelector('svg');
+    var countEl = btn.querySelector('span');
+    var base = parseInt(countEl.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+    var liked = btn.classList.contains('liked');
+
+    btn.addEventListener('click', function () {
+      liked = !liked;
+      btn.classList.toggle('liked');
+      countEl.textContent = (base + (liked ? 1 : -1)).toLocaleString();
+      var path = svg.querySelector('path');
+      if (liked) {
+        svg.setAttribute('fill', '#f4212e');
+        btn.style.color = '#f4212e';
+      } else {
+        svg.removeAttribute('fill');
+        btn.style.color = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>
